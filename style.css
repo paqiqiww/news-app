@@ -1,0 +1,114 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: url('background news app.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+header {
+  background: rgba(30, 64, 175, 0.85);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(5px);
+  z-index: 1000;
+}
+
+header h1 {
+  margin: 0 0 10px 0;
+}
+
+header input {
+  padding: 10px;
+  width: 80%;
+  max-width: 400px;
+  border-radius: 8px;
+  border: none;
+  font-size: 1em;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  animation: fadeInMain 1s ease-in;
+}
+
+@keyframes fadeInMain {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.news-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: transform 0.4s, box-shadow 0.4s;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInCard 0.6s forwards;
+}
+
+@keyframes fadeInCard {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.news-card:hover img {
+  transform: scale(1.05);
+}
+
+.news-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.35);
+}
+
+.news-card .content {
+  padding: 15px;
+}
+
+.news-card h3 {
+  margin: 0 0 10px 0;
+  color: #1e3a8a;
+}
+
+.news-card p {
+  font-size: 0.95em;
+  color: #555;
+  line-height: 1.4;
+}
+
+.news-card a {
+  display: inline-block;
+  margin-top: 10px;
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s;
+}
+
+.news-card a:hover {
+  color: #1e3a8a;
+}
+
+footer {
+  text-align: center;
+  padding: 10px;
+  background: rgba(30, 64, 175, 0.85);
+  color: white;
+  margin-top: 20px;
+  backdrop-filter: blur(5px);
+}
